@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Smart Trade AI — Binance Spot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">SMART TRADE <span>AI</span></div>
+      <div class="sub">BINANCE SPOT · MODO SOMENTE ANÁLISE</div>
+    </div>
+    <div class="status-wrap"><i id="connectionDot" class="dot"></i><span id="connectionText">Conectando...</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PAINEL DE MERCADO</p>
+        <h1>Seis ativos. Uma visão.</h1>
+        <p class="muted">Dados públicos da Binance · candles de 1 minuto · sinais conservadores experimentais.</p>
+      </div>
+      <div class="mode-pill">● ORDENS DESATIVADAS</div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary"><span>Ativos monitorados</span><strong>06</strong></article>
+      <article class="summary"><span>Período principal</span><strong>M1</strong></article>
+      <article class="summary"><span>Perfil</span><strong>Conservador</strong></article>
+      <article class="summary"><span>Execução</span><strong class="green">Desativada</strong></article>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">WATCHLIST</p><h2>Mercado Spot</h2></div>
+      <span class="muted small" id="lastUpdate">Aguardando dados...</span>
+    </section>
+    <section id="assetGrid" class="asset-grid" aria-live="polite">
+      <div class="loading">Carregando dados públicos da Binance...</div>
+    </section>
+
+    <section class="notice">
+      <strong>Importante:</strong> este protótipo consulta somente dados públicos. Não conecta à sua conta, não solicita chaves API e não envia ordens. Os sinais são experimentais, não são recomendações financeiras nem garantia de resultado.
+    </section>
+    <footer>Smart Trade AI · Versão inicial 0.1 · Dados sujeitos a atraso, indisponibilidade e limitações da Binance.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
