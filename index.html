@@ -1,19 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Trade AI — Deriv M1</title>
-  <style>
-    :root { --bg:#0b0f17; --card:#131a26; --border:#1f2a3d; --text:#e6edf7; --muted:#8b9bb4; --green:#00d084; --red:#ff4d4f; --blue:#3b82f6; --yellow:#f59e0b; }
-    * { box-sizing: border-box; font-family: sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 1100px; margin: auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; gap: 10px; }
-    .badge { background: #172338; color: var(--blue); padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid #263a5e; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); margin-right: 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-    .card h3 { margin: 0 0 6px 0; font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .card .val { font-size: 20px; font-weight: 700; }
-    .auth { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #101724; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
-    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0b0f17; color: var(--text); font-size: 14px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Trade AI — Deriv M1</title>
+<style>
+body{margin:0;background:#0b0f17;color:#e6edf7;font-family:sans-serif;padding:14px;max-width:900px;margin:auto}
+.card{background:#131a26;border:1px solid #1f2a3d;border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button{padding:10px;border-radius:8px;border:1px solid #1f2a3d;background:#0b0f17;color:#fff;font-size:14px}
+button{cursor:pointer;font-weight:700}
+.blue{background:#3b82f6;border:none}
+.call{background:#00d084;color:#051b11;border:none;flex:1;font-size:15px}
+.put{background:#ff4d4f;color:#fff;border:none;flex:1;font-size:15px}
+button:disabled{opacity:.4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 4px;border-bottom:1px solid #1f2a3d;text-align:left}
+.log{background:#080b11;padding:8px;border-radius:8px;height:100px;overflow-y:auto;font-size:12px;color:#8b9bb4}
+</style>
+</head>
+<body>
+
+<div class="card row" style="justify-content:space-between">
+  <div>
+    <b style="font-size:18px">SMART TRADE AI — DERIV M1</b><br>
+    <small id="st" style="color:#f59e0b">Conectando à Deriv...</small>
+  </div>
+  <div style="text-align:right">
+    <small style="color:#8b9bb4">SALDO</small><br>
+    <b id="bal" style="color:#00d084;font-size:18px">Desconectado</b>
+  </div>
+</div>
+
+<div class="card row">
+  <input type="password" id="tk" placeholder="Cole seu API Token Deriv" style="flex:1">
+  <button class="blue" onclick="auth()">Conectar</button>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Ativo</th><th>Preço</th><th>RSI</th><th>Sinal IA</th><th></th></tr></thead>
+    <tbody id="tb"><tr><td colspan="5">Carregando cotações...</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:10px">
+    <select id="sym" style="flex:2"></select>
+    <input type="number" id="amt" value="1.00" min="0.35" step="0.50" style="flex:1">
+  </div>
+  <div class="row">
+    <button class="call" id="b1" onclick="go('CALL')" disabled>▲ CALL (SOBE)</button>
+    <button class="put" id="b2" onclick="go('PUT')" disabled>▼ PUT (DESCE)</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="log" id="lg">Iniciando...</div>
+</div>
+
+<script>
+const A=[{i:"frxEURUSD",n:"EUR/USD"},{i:"frxGBPUSD",n:"GBP/USD"},{i:"frxUSDJPY",n:"USD/JPY"},{i:"frxXAUUSD",n:"Ouro"},{i:"R_75",n:"Vol 75"},{i:"R_100",n:"Vol 100"}];
+const db={};let ws,ok=0,cur="USD";
+A.forEach(x=>{db[x.i]={n:x.n,c:[],p:0,r:50,s:"AGUARDAR"};let o=document.createElement("option");o.value=x.i;o.textContent=x.n;sym.appendChild(o);});
+function lgMsg(t){lg.innerHTML="<div>["+new Date().toLocaleTimeString()+"] "+t+"</div>"+lg.innerHTML;}
+function init(){
+  ws=new WebSocket(["wss://ws","derivws","com/websockets/v3?app_id=1089"].join("."));
+  ws.onopen=()=>{st.textContent="🟢 Conectado em tempo real (M1)";st.style.color="#00d084";lgMsg("Conectado à Deriv.");A.forEach(x=>ws.send(JSON.stringify({ticks_history:x.i,adjust_start_time:1,count:30,end:"latest",granularity:60,style:"candles",subscribe:1})));};
+  ws.onmessage=e=>{
+    let d=JSON.parse(e.data);
+    if(d.msg_type=="candles"){let s=d.echo_req.ticks_history;db[s].c=d.candles.map(x=>+x.close);calc(s);}
+    if(d.msg_type=="ohlc"){let s=d.ohlc.symbol,a=db[s].c;if(a.length){a[a.length-1]=+d.ohlc.close;calc(s);}}
+    if(d.msg_type=="authorize"){if(d.error)alert(d.error.message);else{ok=1;cur=d.authorize.currency;bal.textContent=(+d.authorize.balance).toFixed(2)+" "+cur;b1.disabled=0;b2.disabled=0;lgMsg("Conta conectada!");ws.send(JSON.stringify({balance:1,subscribe:1}));}}
+    if(d.msg_type=="balance")bal.textContent=(+d.balance.balance).toFixed(2)+" "+d.balance.currency;
+    if(d.msg_type=="buy")lgMsg(d.error?"Erro: "+d.error.message:"Ordem OK! Payout: $"+d.buy.payout);
+  };
+  ws.onclose=()=>{st.textContent="🔴 Reconectando...";st.style.color="#ff4d4f";setTimeout(init,3000);};
+}
+function calc(s){
+  let m=db[s],c=m.c;if(c.length<16)return;
+  m.p=c[c.length-1];let g=0,l=0;
+  for(let i=c.length-14;i<c.length;i++){let f=c[i]-c[i-1];f>=0?g+=f:l-=f;}
+  m.r=l==0?100:100-(100/(1+g/l));
+  m.s=m.r>55&&m.r<70?"CALL":(m.r<45&&m.r>30?"PUT":"AGUARDAR");
+  tb.innerHTML=A.map(x=>{let v=db[x.i],cl=v.s=="CALL"?"#00d084":(v.s=="PUT"?"#ff4d4f":"#8b9bb4");return "<tr><td><b>"+v.n+"</b></td><td>"+v.p.toFixed(4)+"</td><td>"+v.r.toFixed(1)+"</td><td style='color:"+cl+";font-weight:700'>"+v.s+"</td><td><button onclick=\"sym.value='"+x.i+"'\">Usar</button></td></tr>";}).join("");
+}
+function auth(){if(tk.value.trim())ws.send(JSON.stringify({authorize:tk.value.trim()}));}
+function go(dir){if(ok){let a=+amt.value;lgMsg("Enviando "+dir+" $"+a);ws.send(JSON.stringify({buy:1,price:a,parameters:{amount:a,basis:"stake",contract_type:dir,currency:cur,duration:1,duration_unit:"m",symbol:sym.value}}));}}
+init();
+</script>
+</body>
+</html>
