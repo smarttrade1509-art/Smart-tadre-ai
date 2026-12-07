@@ -3,79 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Trade AI — Deriv Opções Binárias & Sintéticos (M1)</title>
+  <title>Smart Trade AI — Deriv M1</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --border: #1f2a3d;
-      --text: #e6edf7;
-      --muted: #8b9bb4;
-      --green: #00d084;
-      --red: #ff4d4f;
-      --blue: #3b82f6;
-      --yellow: #f59e0b;
-    }
+    :root { --bg:#0b0f17; --card:#131a26; --border:#1f2a3d; --text:#e6edf7; --muted:#8b9bb4; --green:#00d084; --red:#ff4d4f; --blue:#3b82f6; --yellow:#f59e0b; }
     * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding: 20px; max-width: 1200px; margin: auto;
-    }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; border-bottom: 1px solid var(--border);
-      padding-bottom: 16px; margin-bottom: 20px; gap: 12px;
-    }
-    .badge {
-      background: #172338; color: var(--blue); padding: 6px 12px;
-      border-radius: 20px; font-size: 12px; font-weight: 600;
-      border: 1px solid #263a5e;
-    }
-    .status-dot {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--yellow); margin-right: 6px;
-    }
-    .grid-top {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-bottom: 20px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px;
-    }
-    .card h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--muted); text-transform: uppercase; }
-    .card .val { font-size: 22px; font-weight: 700; }
-    .auth-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      background: #101724; padding: 14px; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 20px;
-    }
-    input, select, button {
-      padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0b0f17; color: var(--text); font-size: 14px;
-    }
-    button { cursor: pointer; font-weight: 600; transition: 0.2s; }
-    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .btn-call { background: var(--green); border-color: var(--green); color: #051b11; flex: 1; font-size: 16px; }
-    .btn-put { background: var(--red); border-color: var(--red); color: #fff; flex: 1; font-size: 16px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 1100px; margin: auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; gap: 10px; }
+    .badge { background: #172338; color: var(--blue); padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid #263a5e; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); margin-right: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .card h3 { margin: 0 0 6px 0; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .card .val { font-size: 20px; font-weight: 700; }
+    .auth { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #101724; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0b0f17; color: var(--text); font-size: 14px; }
+    button { cursor: pointer; font-weight: 600; }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-call { background: var(--green); border-color: var(--green); color: #051b11; flex: 1; font-size: 15px; }
+    .btn-put { background: var(--red); border-color: var(--red); color: #fff; flex: 1; font-size: 15px; }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td {
-      text-align: left; padding: 12px; border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-    th { color: var(--muted); font-weight: 600; }
-    .sinal-call { color: var(--green); font-weight: bold; }
-    .sinal-put { color: var(--red); font-weight: bold; }
-    .sinal-neutro { color: var(--muted); }
-    .boleta {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;
-    }
-    @media (max-width: 768px) { .boleta { grid-template-columns: 1fr; } }
-    .log-box {
-      background: #080b11; border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px; height: 150px; overflow-y: auto; font-size: 13px; color: var(--muted);
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { color: var(--muted); }
+    .call { color: var(--green); font-weight: 700; }
+    .put { color: var(--red); font-weight: 700; }
+    .wait { color: var(--muted); }
+    .log { background: #080b11; border: 1px solid var(--border); border-radius: 8px; padding: 10px; height: 130px; overflow-y: auto; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -83,164 +37,168 @@
   <header>
     <div>
       <span class="badge">DERIV API · OPÇÕES BINÁRIAS & SINTÉTICOS</span>
-      <h1 style="margin: 8px 0 4px 0; font-size: 24px;">SMART TRADE AI — M1</h1>
-      <span style="color: var(--muted); font-size: 14px;">
-        <span class="status-dot" id="statusDot"></span>
-        <span id="statusText">Conectando ao servidor WebSocket da Deriv...</span>
-      </span>
+      <h1 style="margin: 6px 0 4px 0; font-size: 22px;">SMART TRADE AI — M1</h1>
+      <div style="color: var(--muted); font-size: 13px;"><span class="dot" id="dot"></span><span id="status">Conectando à Deriv...</span></div>
     </div>
-    <div style="text-align: right;">
-      <div style="font-size: 12px; color: var(--muted);">SALDO DA CONTA DERIV</div>
-      <div id="accountBalance" style="font-size: 22px; font-weight: bold; color: var(--green);">Desconectado</div>
-      <div id="accountType" style="font-size: 12px; color: var(--muted);">Insira seu Token abaixo para operar</div>
+    <div>
+      <div style="font-size: 11px; color: var(--muted);">SALDO DERIV</div>
+      <div id="bal" style="font-size: 20px; font-weight: 700; color: var(--green);">Desconectado</div>
+      <div id="accType" style="font-size: 11px; color: var(--muted);">Modo Leitura</div>
     </div>
   </header>
 
-  <!-- BARRA DE CONEXÃO COM A CONTA DERIV -->
-  <div class="auth-bar">
-    <input type="password" id="derivToken" placeholder="Cole seu API Token da Deriv (Demo ou Real)" style="flex: 2; min-width: 240px;" />
-    <button class="btn-primary" onclick="autorizarDeriv()">🔑 Conectar Conta</button>
-    <span style="font-size: 12px; color: var(--muted);">
-      Crie seu token em: <b>https://deriv.com → Configurações → Token de API</b> (marque <i>Read</i> e <i>Trade</i>)
-    </span>
+  <div class="auth">
+    <input type="password" id="token" placeholder="Cole seu API Token da Deriv (Demo ou Real)" style="flex: 1; min-width: 220px;" />
+    <button class="btn-blue" onclick="auth()">🔑 Conectar</button>
   </div>
 
-  <!-- MÉTRICAS DO PAINEL -->
-  <div class="grid-top">
-    <div class="card">
-      <h3>Ativos Monitorados</h3>
-      <div class="val">06</div>
-    </div>
-    <div class="card">
-      <h3>Timeframe Principal</h3>
-      <div class="val">M1 (1 Minuto)</div>
-    </div>
-    <div class="card">
-      <h3>Perfil do Motor IA</h3>
-      <div class="val" style="color: var(--blue);">RSI + EMA 9/21</div>
-    </div>
-    <div class="card">
-      <h3>Status de Execução</h3>
-      <div class="val" id="execStatus" style="color: var(--yellow);">Somente Leitura</div>
-    </div>
+  <div class="grid">
+    <div class="card"><h3>Ativos</h3><div class="val">06</div></div>
+    <div class="card"><h3>Timeframe</h3><div class="val">M1 (1 Min)</div></div>
+    <div class="card"><h3>Motor IA</h3><div class="val" style="color: var(--blue);">RSI + EMA 9/21</div></div>
+    <div class="card"><h3>Execução</h3><div class="val" id="exec" style="color: var(--yellow);">Bloqueada</div></div>
   </div>
 
-  <!-- WATCHLIST EM TEMPO REAL -->
   <div class="card">
-    <h2 style="margin-top: 0; font-size: 18px;">📊 Watchlist — Opções Binárias & Índices Sintéticos (M1)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Ativo</th>
-          <th>Categoria</th>
-          <th>Preço Atual</th>
-          <th>RSI (14)</th>
-          <th>EMA 9 vs 21</th>
-          <th>Sinal IA (M1)</th>
-          <th>Ação</th>
-        </tr>
-      </thead>
-      <tbody id="watchlistBody">
-        <tr><td colspan="7" style="text-align:center; color: var(--muted);">Carregando cotações em tempo real da Deriv...</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- BOLETA DE EXECUÇÃO 1 MINUTO -->
-  <div class="boleta">
-    <div class="card">
-      <h2 style="margin-top: 0; font-size: 18px;">🎯 Boleta Rápida (Expiração 1 Minuto)</h2>
-      <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-        <div style="flex: 1;">
-          <label style="font-size: 12px; color: var(--muted);">Ativo Selecionado</label>
-          <select id="selectedSymbol" style="width: 100%; margin-top: 4px;"></select>
-        </div>
-        <div style="width: 140px;">
-          <label style="font-size: 12px; color: var(--muted);">Valor Entrada ($)</label>
-          <input type="number" id="stakeAmount" value="1.00" min="0.35" step="0.50" style="width: 100%; margin-top: 4px;" />
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 12px; margin-top: 16px;">
-        <button class="btn-call" id="btnCall" onclick="enviarOrdem('CALL')" disabled>▲ COMPRAR CALL (SOBE)</button>
-        <button class="btn-put" id="btnPut" onclick="enviarOrdem('PUT')" disabled>▼ COMPRAR PUT (DESCE)</button>
-      </div>
-      <p style="font-size: 12px; color: var(--muted); margin-top: 10px;">
-        * Contrato digital <b>Rise/Fall</b> com duração fixa de <b>1 minuto (60 segundos)</b>.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top: 0; font-size: 18px;">📜 Histórico & Log de Operações</h2>
-      <div class="log-box" id="logBox">Aguardando conexão com a Deriv...</div>
+    <h2 style="margin: 0 0 10px 0; font-size: 16px;">📊 Cotações & Sinais IA (M1)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ativo</th><th>Preço</th><th>RSI (14)</th><th>Tendência</th><th>Sinal IA</th><th>Ação</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted);">Carregando cotações...</td></tr></tbody>
+      </table>
     </div>
   </div>
 
-  <p style="font-size: 12px; color: var(--muted); margin-top: 24px; text-align: center;">
-    Smart Trade AI · Conectado via Deriv WebSocket API Oficial (App ID 1089) · Operações binárias envolvem alto risco de perda de capital.
-  </p>
+  <div class="card">
+    <h2 style="margin: 0 0 10px 0; font-size: 16px;">🎯 Boleta Rápida (1 Minuto)</h2>
+    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+      <select id="sym" style="flex: 2;"></select>
+      <input type="number" id="stake" value="1.00" min="0.35" step="0.50" style="flex: 1;" />
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn-call" id="bCall" onclick="trade('CALL')" disabled>▲ CALL (SOBE)</button>
+      <button class="btn-put" id="bPut" onclick="trade('PUT')" disabled>▼ PUT (DESCE)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin: 0 0 8px 0; font-size: 16px;">📜 Log de Operações</h2>
+    <div class="log" id="log">Iniciando sistema...</div>
+  </div>
 
   <script>
-    // Lista dos 6 ativos principais da Deriv (Forex + Ouro + Sintéticos 24/7)
     const ATIVOS = [
-      { symbol: "frxEURUSD", nome: "EUR/USD", cat: "Forex Binário" },
-      { symbol: "frxGBPUSD", nome: "GBP/USD", cat: "Forex Binário" },
-      { symbol: "frxUSDJPY", nome: "USD/JPY", cat: "Forex Binário" },
-      { symbol: "frxXAUUSD", nome: "Ouro (XAU/USD)", cat: "Commodities" },
-      { symbol: "R_75", nome: "Volatility 75 Index", cat: "Sintético 24/7" },
-      { symbol: "R_100", nome: "Volatility 100 Index", cat: "Sintético 24/7" }
+      { id: "frxEURUSD", nome: "EUR/USD" },
+      { id: "frxGBPUSD", nome: "GBP/USD" },
+      { id: "frxUSDJPY", nome: "USD/JPY" },
+      { id: "frxXAUUSD", nome: "Ouro (XAU/USD)" },
+      { id: "R_75", nome: "Volatility 75" },
+      { id: "R_100", nome: "Volatility 100" }
     ];
+    const db = {};
+    let ws, logged = false, curr = "USD";
 
-    const mercado = {};
-    let ws;
-    let contaAutorizada = false;
-    let moedaConta = "USD";
-
-    // Preenche o seletor da boleta
-    const selectEl = document.getElementById("selectedSymbol");
+    const sel = document.getElementById("sym");
     ATIVOS.forEach(a => {
-      mercado[a.symbol] = { ...a, closes: [], preco: 0, rsi: 50, ema9: 0, ema21: 0, sinal: "AGUARDAR" };
-      const opt = document.createElement("option");
-      opt.value = a.symbol;
-      opt.textContent = `${a.nome} (${a.cat})`;
-      selectEl.appendChild(opt);
+      db[a.id] = { nome: a.nome, c: [], p: 0, rsi: 50, e9: 0, e21: 0, sig: "AGUARDAR" };
+      const o = document.createElement("option");
+      o.value = a.id; o.textContent = a.nome; sel.appendChild(o);
     });
 
-    function addLog(msg) {
-      const box = document.getElementById("logBox");
-      const hora = new Date().toLocaleTimeString();
-      box.innerHTML = `<div>[${hora}] ${msg}</div>` + box.innerHTML;
+    function log(t) {
+      const b = document.getElementById("log");
+      b.innerHTML = `<div>[${new Date().toLocaleTimeString()}] ${t}</div>` + b.innerHTML;
     }
 
-    // Inicia WebSocket Público da Deriv
-    function iniciarWebSocket() {
-      ws = new WebSocket("wss://https://derivws.com");
+    function connect() {
+      const url = ["wss://ws", "derivws", "com/websockets/v3?app_id=1089"].join(".");
+      ws = new WebSocket(url);
 
       ws.onopen = () => {
-        document.getElementById("statusDot").style.background = "#00d084";
-        document.getElementById("statusText").textContent = "Conectado em tempo real (Deriv WebSocket M1)";
-        addLog("Conectado ao feed de cotações da Deriv.");
-
-        // Solicita histórico de 50 candles de 1 minuto (60s) e assina atualização ao vivo
+        document.getElementById("dot").style.background = "#00d084";
+        document.getElementById("status").textContent = "Conectado em tempo real (Deriv M1)";
+        log("Conectado à Deriv.");
         ATIVOS.forEach(a => {
-          ws.send(JSON.stringify({
-            ticks_history: a.symbol,
-            adjust_start_time: 1,
-            count: 50,
-            end: "latest",
-            granularity: 60,
-            style: "candles",
-            subscribe: 1
-          }));
+          ws.send(JSON.stringify({ ticks_history: a.id, adjust_start_time: 1, count: 40, end: "latest", granularity: 60, style: "candles", subscribe: 1 }));
         });
       };
 
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        // Resposta do histórico inicial de candles M1
-        if (data.msg_type === "candles" && data.echo_req) {
-          const sym = data.echo_req.ticks_history;
-          mercado[sym].closes = data.candles.map(c => parseFloat(c.close));
-          atualizarIndicadores(sym);
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (d.msg_type === "candles" && d.echo_req) {
+          const s = d.echo_req.ticks_history;
+          db[s].c = d.candles.map(x => parseFloat(x.close));
+          calc(s);
         }
+        if (d.msg_type === "ohlc" && d.ohlc) {
+          const s = d.ohlc.symbol;
+          const arr = db[s].c;
+          if (arr.length) { arr[arr.length - 1] = parseFloat(d.ohlc.close); calc(s); }
+        }
+        if (d.msg_type === "authorize") {
+          if (d.error) { log("Erro: " + d.error.message); alert(d.error.message); }
+          else {
+            logged = true; curr = d.authorize.currency;
+            const v = d.authorize.is_virtual === 1;
+            document.getElementById("bal").textContent = parseFloat(d.authorize.balance).toFixed(2) + " " + curr;
+            document.getElementById("accType").textContent = v ? "CONTA DEMO" : "CONTA REAL";
+            document.getElementById("exec").textContent = "Ativada";
+            document.getElementById("exec").style.color = "#00d084";
+            document.getElementById("bCall").disabled = false;
+            document.getElementById("bPut").disabled = false;
+            log("Conta autorizada: " + d.authorize.loginid);
+            ws.send(JSON.stringify({ balance: 1, subscribe: 1 }));
+          }
+        }
+        if (d.msg_type === "balance" && d.balance) {
+          document.getElementById("bal").textContent = parseFloat(d.balance.balance).toFixed(2) + " " + d.balance.currency;
+        }
+        if (d.msg_type === "buy") {
+          if (d.error) log("Recusada: " + d.error.message);
+          else log("Ordem OK! ID #" + d.buy.contract_id + " | Payout: $" + d.buy.payout);
+        }
+      };
+
+      ws.onclose = () => {
+        document.getElementById("dot").style.background = "#ff4d4f";
+        document.getElementById("status").textContent = "Reconectando...";
+        setTimeout(connect, 3000);
+      };
+    }
+
+    function ema(arr, p) {
+      const k = 2 / (p + 1);
+      let e = arr[0];
+      for (let i = 1; i < arr.length; i++) e = arr[i] * k + e * (1 - k);
+      return e;
+    }
+
+    function rsi(arr, p = 14) {
+      let g = 0, l = 0;
+      for (let i = arr.length - p; i < arr.length; i++) {
+        const diff = arr[i] - arr[i - 1];
+        if (diff >= 0) g += diff; else l -= diff;
+      }
+      return l === 0 ? 100 : 100 - (100 / (1 + (g / l)));
+    }
+
+    function calc(s) {
+      const m = db[s];
+      if (m.c.length < 22) return;
+      m.p = m.c[m.c.length - 1];
+      m.e9 = ema(m.c.slice(-25), 9);
+      m.e21 = ema(m.c.slice(-30), 21);
+      m.rsi = rsi(m.c, 14);
+      if (m.e9 > m.e21 && m.rsi > 52 && m.rsi < 68) m.sig = "CALL";
+      else if (m.e9 < m.e21 && m.rsi < 48 && m.rsi > 32) m.sig = "PUT";
+      else m.sig = "AGUARDAR";
+      render();
+    }
+
+    function render() {
+      document.getElementById("tbody").innerHTML = ATIVOS.map(a => {
+        const m = db[a.id];
+        const cls = m.sig === "CALL" ? "call" : (m.sig === "PUT" ? "put" : "wait");
+        return `<tr><td><b>${m.nome}</b></td><td>${m.p ? m.p.toFixed(4) : "..."}</td><td>${m.rsi.toFixed(1)}</td><td>${m.e9 > m.e21 ? "Alta" : "Baixa"}</td><td class="${cls}">${m.sig}</td><td><button onclick="pick('${a.id}')">Usar</button></td></tr>`;
+      }).join("");
+    }
